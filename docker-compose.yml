@@ -1,5 +1,9 @@
 version: '3.8'
 
+# Apache Airflow 2.10.4 Setup
+# Note: Version 2.10.4 is used for stability. For full security patches, consider 3.1.6+
+# See SECURITY.md for details and mitigation strategies
+
 x-airflow-common:
   &airflow-common
   image: apache/airflow:2.10.4

@@ -2,6 +2,8 @@
 
 This repository contains an Apache Airflow setup for workflow automation and orchestration.
 
+⚠️ **Security Notice**: This repository uses Apache Airflow 2.10.4, which has a known vulnerability related to proxy credential exposure in logs. See [SECURITY.md](SECURITY.md) for details and mitigation strategies. This is suitable for testing and learning environments. For production use, review security recommendations.
+
 ## Overview
 
 Apache Airflow is an open-source platform for programmatically authoring, scheduling, and monitoring workflows. This setup includes:
@@ -179,11 +181,31 @@ with DAG(
 - Ensure PostgreSQL container is running: `docker-compose ps`
 - Check connection string in docker-compose.yml
 
+## Security
+
+⚠️ **Important Security Information**
+
+This setup uses Apache Airflow 2.10.4, which has a known vulnerability (CVE related to proxy credential exposure in logs). 
+
+**For Testing/Learning**: This version is suitable for development and testing purposes.
+
+**For Production**: Please review [SECURITY.md](SECURITY.md) for:
+- Detailed vulnerability information
+- Mitigation strategies
+- Instructions for upgrading to Airflow 3.x (fully patched)
+- Security best practices and hardening guidelines
+
+**Immediate Actions**:
+1. **Change default credentials** (username: airflow, password: airflow)
+2. Review and implement security recommendations in [SECURITY.md](SECURITY.md)
+3. Do not expose this instance to the public internet without proper security measures
+
 ## Resources
 
 - [Apache Airflow Documentation](https://airflow.apache.org/docs/)
 - [Airflow Best Practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html)
 - [DAG Writing Best Practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html#writing-a-dag)
+- [Security Considerations](SECURITY.md)
 
 ## License
 
