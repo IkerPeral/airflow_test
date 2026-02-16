@@ -1,0 +1,9 @@
+# Apache Airflow Requirements
+# Using version 3.1.6 - includes security patches for proxy credential exposure
+apache-airflow==3.1.6
+apache-airflow-providers-http==4.7.0
+apache-airflow-providers-postgres==5.9.0
+
+# Additional useful providers
+requests==2.31.0
+pandas==2.1.4
