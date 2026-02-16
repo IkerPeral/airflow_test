@@ -36,7 +36,11 @@ logs:
 	@if command -v docker-compose >/dev/null 2>&1; then \
 		docker-compose logs -f; \
 	else \
-		tail -f logs/scheduler/*.log logs/dag_processor_manager/*.log; \
+		if [ -d "logs/scheduler" ] || [ -d "logs/dag_processor_manager" ]; then \
+			tail -f logs/scheduler/*.log logs/dag_processor_manager/*.log 2>/dev/null || echo "No log files found. Run Airflow first."; \
+		else \
+			echo "No log directories found. Run Airflow first."; \
+		fi \
 	fi
 
 clean:

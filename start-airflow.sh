@@ -107,13 +107,13 @@ else
     echo "Press Ctrl+C to stop"
     echo ""
     
+    # Set up trap to clean up on exit
+    trap 'echo ""; echo "Stopping Airflow..."; kill $SCHEDULER_PID 2>/dev/null; exit' EXIT INT TERM
+    
     # Start scheduler in background
     airflow scheduler &
     SCHEDULER_PID=$!
     
     # Start webserver
     airflow webserver --port 8080
-    
-    # Clean up on exit
-    kill $SCHEDULER_PID
 fi

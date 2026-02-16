@@ -70,21 +70,18 @@ with DAG(
     extract = PythonOperator(
         task_id='extract',
         python_callable=extract_data,
-        provide_context=True,
     )
 
     # Task 3: Transform data
     transform = PythonOperator(
         task_id='transform',
         python_callable=transform_data,
-        provide_context=True,
     )
 
     # Task 4: Load data
     load = PythonOperator(
         task_id='load',
         python_callable=load_data,
-        provide_context=True,
     )
 
     # Task 5: End

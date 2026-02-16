@@ -123,28 +123,24 @@ with DAG(
     fetch_api = PythonOperator(
         task_id='fetch_api',
         python_callable=fetch_api_data,
-        provide_context=True,
     )
 
     # Task 3: Validate data
     validate = PythonOperator(
         task_id='validate_data',
         python_callable=validate_data,
-        provide_context=True,
     )
 
     # Task 4: Process data
     process = PythonOperator(
         task_id='process_data',
         python_callable=process_data,
-        provide_context=True,
     )
 
     # Task 5: Save results
     save = PythonOperator(
         task_id='save_results',
         python_callable=save_results,
-        provide_context=True,
     )
 
     # Task 6: End task
