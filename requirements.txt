@@ -1,0 +1,8 @@
+# Apache Airflow Requirements
+apache-airflow==2.8.1
+apache-airflow-providers-http==4.7.0
+apache-airflow-providers-postgres==5.9.0
+
+# Additional useful providers
+requests==2.31.0
+pandas==2.1.4
