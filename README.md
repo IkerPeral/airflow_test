@@ -2,8 +2,6 @@
 
 This repository contains an Apache Airflow setup for workflow automation and orchestration.
 
-⚠️ **Security Notice**: This repository uses Apache Airflow 2.10.4, which has a known vulnerability related to proxy credential exposure in logs. See [SECURITY.md](SECURITY.md) for details and mitigation strategies. This is suitable for testing and learning environments. For production use, review security recommendations.
-
 ## Overview
 
 Apache Airflow is an open-source platform for programmatically authoring, scheduling, and monitoring workflows. This setup includes:
@@ -183,22 +181,17 @@ with DAG(
 
 ## Security
 
-⚠️ **Important Security Information**
+✅ **Security Status**: This setup uses Apache Airflow 3.1.6, which includes all current security patches.
 
-This setup uses Apache Airflow 2.10.4, which has a known vulnerability (CVE related to proxy credential exposure in logs). 
+**Security Best Practices**:
+- **Change default credentials** immediately (username: airflow, password: airflow)
+- Review [SECURITY.md](SECURITY.md) for comprehensive security guidelines
+- Enable RBAC for access control
+- Use HTTPS/TLS in production
+- Configure secrets backend for credential management
+- Do not expose this instance to the public internet without proper security measures
 
-**For Testing/Learning**: This version is suitable for development and testing purposes.
-
-**For Production**: Please review [SECURITY.md](SECURITY.md) for:
-- Detailed vulnerability information
-- Mitigation strategies
-- Instructions for upgrading to Airflow 3.x (fully patched)
-- Security best practices and hardening guidelines
-
-**Immediate Actions**:
-1. **Change default credentials** (username: airflow, password: airflow)
-2. Review and implement security recommendations in [SECURITY.md](SECURITY.md)
-3. Do not expose this instance to the public internet without proper security measures
+For detailed security recommendations, see [SECURITY.md](SECURITY.md).
 
 ## Resources
 

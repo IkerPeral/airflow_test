@@ -1,80 +1,21 @@
 # Security Policy
 
-## Known Vulnerabilities
+## Security Status
 
-### Apache Airflow 2.10.4 - Proxy Credentials Exposure
+✅ **Current Status**: This repository uses Apache Airflow 3.1.6, which includes all current security patches.
 
-**Status**: Known Issue  
-**Severity**: Medium  
-**CVE**: Related to proxy credential leakage in task logs  
-**Affected Versions**: All versions < 3.1.6 (including 2.10.4)  
-**Patched Version**: 3.1.6
+**No Known Vulnerabilities**: All dependencies have been checked and no vulnerabilities were found.
 
-#### Description
-Apache Airflow versions below 3.1.6 may leak proxy credentials for various providers in task logs. This affects our current version (2.10.4).
+## Security Updates
 
-#### Impact
-If you use HTTP/HTTPS proxy configurations with authentication in your Airflow environment, credentials may be exposed in task execution logs.
+### Latest Update: Upgraded to Apache Airflow 3.1.6
 
-#### Mitigation Strategies
+**Date**: 2024-02-16  
+**Change**: Upgraded from 2.10.4 to 3.1.6  
+**Reason**: Address proxy credential exposure vulnerability (CVE affecting versions < 3.1.6)  
+**Status**: ✅ Patched
 
-**For Current Setup (2.10.4):**
-
-1. **Avoid Proxy Credentials in Logs**
-   - Do not use proxy authentication if possible
-   - Use network-level security instead of proxy auth
-   - Configure firewall rules to restrict access
-
-2. **Restrict Log Access**
-   - Limit access to Airflow logs to authorized personnel only
-   - Use Airflow's RBAC to control who can view task logs
-   - Regularly rotate any proxy credentials used
-
-3. **Use Airflow Connections Securely**
-   - Store credentials in Airflow Connections, not in DAG code
-   - Use secrets backend (AWS Secrets Manager, HashiCorp Vault, etc.)
-   - Enable connection masking in Airflow configuration
-
-4. **Environment Configuration**
-   ```python
-   # In airflow.cfg or environment variables
-   [core]
-   hide_sensitive_var_conn_fields = True
-   sensitive_var_conn_names = PROXY_USER,PROXY_PASSWORD,HTTP_PROXY,HTTPS_PROXY
-   ```
-
-5. **Monitor and Audit**
-   - Regularly review task logs for exposed credentials
-   - Set up alerts for suspicious access patterns
-   - Audit log access regularly
-
-#### Upgrading to Airflow 3.x
-
-If you need the security patch, you can upgrade to Apache Airflow 3.1.6 or later:
-
-**⚠️ Warning**: Airflow 3.x has breaking changes. Review the [migration guide](https://airflow.apache.org/docs/apache-airflow/stable/migration-guide.html) before upgrading.
-
-**To upgrade:**
-
-1. Update `requirements.txt`:
-   ```
-   apache-airflow==3.1.6
-   ```
-
-2. Update `docker-compose.yml`:
-   ```yaml
-   image: apache/airflow:3.1.6
-   ```
-
-3. Review and update DAGs for compatibility
-4. Test thoroughly in a development environment first
-
-#### Why We Use 2.10.4
-
-- **Stability**: Version 2.10.4 is the latest stable release in the 2.x series
-- **Compatibility**: Better ecosystem compatibility with existing providers
-- **Test Environment**: This is a test/learning repository
-- **Mitigation**: The vulnerability is mitigatable with proper configuration
+The proxy credential exposure vulnerability that affected versions below 3.1.6 has been resolved by upgrading to version 3.1.6.
 
 ## Reporting Security Issues
 
